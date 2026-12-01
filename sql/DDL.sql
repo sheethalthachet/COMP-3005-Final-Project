@@ -1,0 +1,137 @@
+DROP TABLE IF EXISTS invoice_items, payments, invoices, pt_sessions, class_enrollments, group_classes, maintenance_logs, equipment, rooms, admin_staff, trainer_availability, trainers, health_metrics, fitness_goals, members CASCADE;
+
+CREATE TABLE members (
+  member_id      SERIAL PRIMARY KEY,
+  name           VARCHAR(100) NOT NULL,
+  date_of_birth  DATE NOT NULL CHECK (date_of_birth < CURRENT_DATE),
+  gender         VARCHAR(20),
+  email          VARCHAR(120) UNIQUE NOT NULL,
+  phone          VARCHAR(20),
+  address        VARCHAR(200),
+  registered_on  DATE NOT NULL DEFAULT CURRENT_DATE
+);
+
+CREATE TABLE fitness_goals (
+  goal_id        SERIAL PRIMARY KEY,
+  member_id      INT NOT NULL REFERENCES members ON DELETE CASCADE,
+  goal_type      VARCHAR(50) NOT NULL,
+  target_value   NUMERIC(6,2) NOT NULL CHECK (target_value > 0),
+  status         VARCHAR(10) NOT NULL CHECK (status IN ('Active','Achieved','Replaced')),
+  set_on         DATE NOT NULL DEFAULT CURRENT_DATE
+);
+
+CREATE TABLE health_metrics (
+  member_id      INT REFERENCES members ON DELETE CASCADE,
+  recorded_at    TIMESTAMP,
+  height_cm      NUMERIC(5,1) CHECK (height_cm > 0),
+  weight_kg      NUMERIC(5,1) CHECK (weight_kg > 0),
+  body_fat_pct   NUMERIC(4,1) CHECK (body_fat_pct BETWEEN 0 AND 100),
+  heart_rate     INT CHECK (heart_rate > 0),
+  PRIMARY KEY (member_id, recorded_at)
+);
+
+CREATE TABLE trainers (
+  trainer_id     SERIAL PRIMARY KEY,
+  name           VARCHAR(100) NOT NULL,
+  email          VARCHAR(120) UNIQUE NOT NULL,
+  specialty      VARCHAR(100)
+);
+
+CREATE TABLE trainer_availability (
+  trainer_id     INT REFERENCES trainers ON DELETE CASCADE,
+  start_time     TIMESTAMP,
+  end_time       TIMESTAMP NOT NULL,
+  PRIMARY KEY (trainer_id, start_time),
+  CHECK (end_time > start_time)
+);
+
+CREATE TABLE admin_staff (
+  admin_id       SERIAL PRIMARY KEY,
+  name           VARCHAR(100) NOT NULL,
+  email          VARCHAR(120) UNIQUE NOT NULL,
+  job_title      VARCHAR(100)
+);
+
+CREATE TABLE rooms (
+  room_id        SERIAL PRIMARY KEY,
+  name           VARCHAR(50) NOT NULL,
+  room_type      VARCHAR(10) NOT NULL CHECK (room_type IN ('Studio','Training')),
+  capacity       INT NOT NULL CHECK (capacity > 0)
+);
+
+CREATE TABLE equipment (
+  equipment_id   SERIAL PRIMARY KEY,
+  room_id        INT NOT NULL REFERENCES rooms,
+  name           VARCHAR(100) NOT NULL,
+  status         VARCHAR(20) NOT NULL DEFAULT 'Operational'
+                 CHECK (status IN ('Operational','Under Repair','Out of Service'))
+);
+
+CREATE TABLE maintenance_logs (
+  log_id         SERIAL PRIMARY KEY,
+  equipment_id   INT NOT NULL REFERENCES equipment,
+  admin_id       INT REFERENCES admin_staff,
+  reported_at    TIMESTAMP NOT NULL DEFAULT NOW(),
+  description    TEXT NOT NULL,
+  status         VARCHAR(12) NOT NULL DEFAULT 'Open'
+                 CHECK (status IN ('Open','In Progress','Resolved')),
+  resolved_at    TIMESTAMP
+);
+
+CREATE TABLE group_classes (
+  class_id       SERIAL PRIMARY KEY,
+  title          VARCHAR(100) NOT NULL,
+  trainer_id     INT NOT NULL REFERENCES trainers,
+  room_id        INT NOT NULL REFERENCES rooms,
+  start_time     TIMESTAMP NOT NULL,
+  end_time       TIMESTAMP NOT NULL,
+  capacity       INT NOT NULL CHECK (capacity > 0),
+  status         VARCHAR(12) NOT NULL DEFAULT 'Scheduled'
+                 CHECK (status IN ('Scheduled','Cancelled')),
+  CHECK (end_time > start_time)
+);
+
+CREATE TABLE class_enrollments (
+  member_id      INT REFERENCES members ON DELETE CASCADE,
+  class_id       INT REFERENCES group_classes ON DELETE CASCADE,
+  enrolled_at    TIMESTAMP NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (member_id, class_id)
+);
+
+CREATE TABLE pt_sessions (
+  session_id     SERIAL PRIMARY KEY,
+  member_id      INT NOT NULL REFERENCES members,
+  trainer_id     INT NOT NULL REFERENCES trainers,
+  room_id        INT NOT NULL REFERENCES rooms,
+  start_time     TIMESTAMP NOT NULL,
+  end_time       TIMESTAMP NOT NULL,
+  status         VARCHAR(12) NOT NULL DEFAULT 'Booked'
+                 CHECK (status IN ('Booked','Cancelled','Completed')),
+  CHECK (end_time > start_time)
+);
+
+CREATE TABLE invoices (
+  invoice_id     SERIAL PRIMARY KEY,
+  member_id      INT NOT NULL REFERENCES members,
+  issued_on      DATE NOT NULL DEFAULT CURRENT_DATE,
+  due_on         DATE,
+  status         VARCHAR(20) NOT NULL DEFAULT 'Unpaid'
+                 CHECK (status IN ('Unpaid','Partially Paid','Paid'))
+);
+
+CREATE TABLE invoice_items (
+  invoice_id     INT REFERENCES invoices ON DELETE CASCADE,
+  line_no        INT,
+  description    VARCHAR(200) NOT NULL,
+  item_type      VARCHAR(30) NOT NULL,
+  amount         NUMERIC(10,2) NOT NULL CHECK (amount >= 0),
+  PRIMARY KEY (invoice_id, line_no)
+);
+
+CREATE TABLE payments (
+  payment_id     SERIAL PRIMARY KEY,
+  invoice_id     INT NOT NULL REFERENCES invoices,
+  amount         NUMERIC(10,2) NOT NULL CHECK (amount > 0),
+  method         VARCHAR(20) NOT NULL,
+  paid_on        TIMESTAMP NOT NULL DEFAULT NOW()
+);
