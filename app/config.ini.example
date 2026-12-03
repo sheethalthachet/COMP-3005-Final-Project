@@ -1,7 +1,7 @@
 # Sidharth Sajan (101338800)
-# Next: Kishaan and Sheethal copy this file to config.ini and enter their own password.
+# Kishaan, Sheethal: please copy this to config.ini and add your password.
 
-# Database settings used by db.py.
+# Database settings.
 [database]
 host = localhost
 port = 5432

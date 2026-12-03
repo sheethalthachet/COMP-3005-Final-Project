@@ -1,5 +1,5 @@
 # Sidharth Sajan (101338800)
-# Next: Kishaan and Sheethal each create their own app/config.ini; this file needs no edits.
+# Kishaan, Sheethal: please make your own app/config.ini.
 
 # Connects the app to PostgreSQL.
 import configparser
@@ -7,13 +7,13 @@ import os
 
 import psycopg2
 
-# The settings file sits in the same folder as this file.
+# Settings file location.
 CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.ini")
 
 
-# Reads config.ini and returns an open database connection.
+# Opens the database connection.
 def connect():
-    config = configparser.ConfigParser(interpolation=None)  # lets passwords contain %
+    config = configparser.ConfigParser(interpolation=None)  # allows % in passwords
     if not config.read(CONFIG_PATH, encoding="utf-8"):
         raise SystemExit("Missing app/config.ini. Copy app/config.ini.example and edit it.")
     try:
@@ -26,8 +26,8 @@ def connect():
             password=db["password"],
         )
     except KeyError as missing:
-        # a setting was left out of config.ini
+        # missing setting
         raise SystemExit(f"app/config.ini is missing the setting {missing}.")
     except psycopg2.OperationalError as error:
-        # wrong password, server off, or database not created
+        # wrong password or server off
         raise SystemExit(f"Could not connect to PostgreSQL:\n{error}")

@@ -1,7 +1,7 @@
 # Sidharth Sajan (101338800)
-# Next: Kishaan and Sheethal fill in member.py and trainer.py; no changes needed here for that.
+# Kishaan, Sheethal: please add your code in member.py and trainer.py.
 
-# Starts the app: connects to the database, logs the user in, opens their menu.
+# App start: connect, log in, open the menu.
 import getpass
 
 import psycopg2
@@ -12,7 +12,7 @@ import trainer
 from auth import verify_password
 from db import connect
 
-# For each menu choice: role name, query to find the user, and that role's menu file.
+# Role name, login query and menu for each choice.
 ROLES = {
     "1": ("Member", "SELECT member_id, first_name || ' ' || last_name, password_hash "
                     "FROM members WHERE email = %s", member),
@@ -21,20 +21,20 @@ ROLES = {
 }
 
 
-# Returns (id, name) if the email and password match, otherwise None.
+# Returns (id, name) if the login is correct.
 def find_user(conn, query, email, password):
     try:
         with conn.cursor() as cur:
-            cur.execute(query, (email,))  # email is passed separately to block SQL injection
+            cur.execute(query, (email,))  # prevents SQL injection
             row = cur.fetchone()
     finally:
-        conn.rollback()  # end the read so nothing is left open
+        conn.rollback()  # end the read
     if row is None or not verify_password(password, row[2]):
         return None
     return row[0], row[1]
 
 
-# Keeps showing the login screen until the user picks Exit.
+# Login screen loop.
 def login_loop(conn):
     while True:
         print("\n=== Health & Fitness Club ===")
@@ -53,9 +53,9 @@ def login_loop(conn):
                 print("Wrong email or password.")
                 continue
             print(f"\nWelcome, {user[1]} ({role})")
-            menu_module.menu(conn, user[0])  # open the menu for this role
+            menu_module.menu(conn, user[0])  # open role menu
         except psycopg2.Error as error:
-            # show database errors without crashing
+            # show errors without crashing
             if conn.closed:
                 print("Lost the database connection.")
                 return
@@ -63,13 +63,13 @@ def login_loop(conn):
             print("Database error:", error)
 
 
-# Opens the connection, runs the app, and always closes the connection at the end.
+# Runs the app and always closes the connection.
 def main():
     conn = connect()
     try:
         login_loop(conn)
     except (KeyboardInterrupt, EOFError):
-        print()  # user pressed Ctrl+C
+        print()  # Ctrl+C
     finally:
         conn.close()
         print("Goodbye.")

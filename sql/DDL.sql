@@ -142,3 +142,45 @@ CREATE TABLE payments (
   method         VARCHAR(20) NOT NULL,
   paid_on        TIMESTAMP NOT NULL DEFAULT NOW()
 );
+
+-- Sidharth Sajan (101338800): room double-booking trigger.
+-- Sheethal: please add your view and index to this file.
+
+-- Blocks double-booking a room.
+CREATE OR REPLACE FUNCTION check_room_conflict() RETURNS trigger AS $$
+DECLARE
+  own_session INT := -1;  -- skip the row being saved
+  own_class   INT := -1;
+BEGIN
+  -- inactive bookings are ignored
+  IF TG_TABLE_NAME = 'pt_sessions' THEN
+    IF NEW.status <> 'Booked' THEN RETURN NEW; END IF;
+    own_session := NEW.session_id;
+  ELSE
+    IF NEW.status <> 'Scheduled' THEN RETURN NEW; END IF;
+    own_class := NEW.class_id;
+  END IF;
+
+  -- stops two bookings at the same moment
+  PERFORM 1 FROM rooms WHERE room_id = NEW.room_id FOR UPDATE;
+
+  IF EXISTS (SELECT 1 FROM pt_sessions
+             WHERE room_id = NEW.room_id AND status = 'Booked'
+               AND start_time < NEW.end_time AND end_time > NEW.start_time
+               AND session_id <> own_session)
+     OR EXISTS (SELECT 1 FROM group_classes
+             WHERE room_id = NEW.room_id AND status = 'Scheduled'
+               AND start_time < NEW.end_time AND end_time > NEW.start_time
+               AND class_id <> own_class)
+  THEN
+    RAISE EXCEPTION 'Room is already booked for that time';
+  END IF;
+  RETURN NEW;
+END $$ LANGUAGE plpgsql;
+
+-- Applies to PT sessions and classes.
+CREATE TRIGGER trg_room_conflict_pt BEFORE INSERT OR UPDATE ON pt_sessions
+FOR EACH ROW EXECUTE FUNCTION check_room_conflict();
+
+CREATE TRIGGER trg_room_conflict_class BEFORE INSERT OR UPDATE ON group_classes
+FOR EACH ROW EXECUTE FUNCTION check_room_conflict();

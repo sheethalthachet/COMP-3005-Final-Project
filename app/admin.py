@@ -1,17 +1,21 @@
 # Sidharth Sajan (101338800)
-# Next: Sidharth writes the four admin operations below.
+# Sidharth: demo these four operations in the video.
 
-# Admin menu. To add an operation, replace not_built with a function(conn, admin_id).
-from menus import not_built, run_menu
+# Admin menu (operations 9-12).
+import billing
+import class_management
+import equipment
+import room_booking
+from menus import run_menu
 
 OPTIONS = [
-    ("Room booking", not_built),
-    ("Equipment maintenance", not_built),
-    ("Class management", not_built),
-    ("Billing and payment", not_built),
+    ("Room booking", room_booking.menu),
+    ("Equipment maintenance", equipment.menu),
+    ("Class management", class_management.menu),
+    ("Billing and payment", billing.menu),
 ]
 
 
-# Opens the admin menu for the logged-in admin.
+# Opens the admin menu.
 def menu(conn, admin_id):
     run_menu("Admin", OPTIONS, conn, admin_id)
