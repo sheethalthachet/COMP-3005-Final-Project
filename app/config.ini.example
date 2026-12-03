@@ -1,0 +1,10 @@
+# Sidharth Sajan (101338800)
+# Next: Kishaan and Sheethal copy this file to config.ini and enter their own password.
+
+# Database settings used by db.py.
+[database]
+host = localhost
+port = 5432
+dbname = fitness_club
+user = postgres
+password = CHANGE_ME

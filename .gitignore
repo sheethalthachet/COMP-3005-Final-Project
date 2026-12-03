@@ -1,0 +1,7 @@
+# Sidharth Sajan (101338800)
+# Next: Kishaan and Sheethal keep these lines so passwords never reach GitHub.
+
+# Python's temporary files.
+__pycache__/
+# Each person's private database settings.
+app/config.ini

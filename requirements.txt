@@ -1,0 +1,5 @@
+# Sidharth Sajan (101338800)
+# Next: Kishaan and Sheethal run "pip install -r requirements.txt" before starting the app.
+
+# Library that lets Python talk to PostgreSQL.
+psycopg2-binary>=2.9
