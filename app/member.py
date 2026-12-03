@@ -5,7 +5,9 @@
 from menus import not_built, run_menu
 
 OPTIONS = [
-    # New people have no ID yet, so registration may need to move to the login screen.
+    # New people cannot log in yet, so registration may need to move to the login screen.
+    # Registration saves first_name, last_name, street, city, postal_code and auth.hash_password().
+    # Goal types must be 'Weight', 'Body Fat' or 'Heart Rate'.
     ("User registration", not_built),          # Kishaan
     ("Profile and fitness goals", not_built),  # Kishaan
     ("Health history", not_built),             # Kishaan
