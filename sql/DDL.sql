@@ -2,23 +2,30 @@ DROP TABLE IF EXISTS invoice_items, payments, invoices, pt_sessions, class_enrol
 
 CREATE TABLE members (
   member_id      SERIAL PRIMARY KEY,
-  name           VARCHAR(100) NOT NULL,
+  first_name     VARCHAR(50) NOT NULL,
+  last_name      VARCHAR(50) NOT NULL,
   date_of_birth  DATE NOT NULL CHECK (date_of_birth < CURRENT_DATE),
   gender         VARCHAR(20),
   email          VARCHAR(120) UNIQUE NOT NULL,
+  password_hash  VARCHAR(255) NOT NULL,
   phone          VARCHAR(20),
-  address        VARCHAR(200),
+  street         VARCHAR(100),
+  city           VARCHAR(50),
+  postal_code    VARCHAR(10),
   registered_on  DATE NOT NULL DEFAULT CURRENT_DATE
 );
 
 CREATE TABLE fitness_goals (
   goal_id        SERIAL PRIMARY KEY,
   member_id      INT NOT NULL REFERENCES members ON DELETE CASCADE,
-  goal_type      VARCHAR(50) NOT NULL,
+  goal_type      VARCHAR(50) NOT NULL CHECK (goal_type IN ('Weight','Body Fat','Heart Rate')),
   target_value   NUMERIC(6,2) NOT NULL CHECK (target_value > 0),
   status         VARCHAR(10) NOT NULL CHECK (status IN ('Active','Achieved','Replaced')),
   set_on         DATE NOT NULL DEFAULT CURRENT_DATE
 );
+
+CREATE UNIQUE INDEX one_active_goal_per_type
+  ON fitness_goals (member_id, goal_type) WHERE status = 'Active';
 
 CREATE TABLE health_metrics (
   member_id      INT REFERENCES members ON DELETE CASCADE,
@@ -34,6 +41,7 @@ CREATE TABLE trainers (
   trainer_id     SERIAL PRIMARY KEY,
   name           VARCHAR(100) NOT NULL,
   email          VARCHAR(120) UNIQUE NOT NULL,
+  password_hash  VARCHAR(255) NOT NULL,
   specialty      VARCHAR(100)
 );
 
@@ -49,6 +57,7 @@ CREATE TABLE admin_staff (
   admin_id       SERIAL PRIMARY KEY,
   name           VARCHAR(100) NOT NULL,
   email          VARCHAR(120) UNIQUE NOT NULL,
+  password_hash  VARCHAR(255) NOT NULL,
   job_title      VARCHAR(100)
 );
 
@@ -70,7 +79,7 @@ CREATE TABLE equipment (
 CREATE TABLE maintenance_logs (
   log_id         SERIAL PRIMARY KEY,
   equipment_id   INT NOT NULL REFERENCES equipment,
-  admin_id       INT REFERENCES admin_staff,
+  admin_id       INT NOT NULL REFERENCES admin_staff,
   reported_at    TIMESTAMP NOT NULL DEFAULT NOW(),
   description    TEXT NOT NULL,
   status         VARCHAR(12) NOT NULL DEFAULT 'Open'
@@ -114,9 +123,7 @@ CREATE TABLE invoices (
   invoice_id     SERIAL PRIMARY KEY,
   member_id      INT NOT NULL REFERENCES members,
   issued_on      DATE NOT NULL DEFAULT CURRENT_DATE,
-  due_on         DATE,
-  status         VARCHAR(20) NOT NULL DEFAULT 'Unpaid'
-                 CHECK (status IN ('Unpaid','Partially Paid','Paid'))
+  due_on         DATE
 );
 
 CREATE TABLE invoice_items (
