@@ -1,8 +1,13 @@
 # Sidharth Sajan (101338800)
-# Kishaan: please add your four operations. Sheethal: please add class registration.
+# Kishaan Gidda: operations 1 to 4 live in registration.py, member_profile.py, health.py
+# and pt_sessions.py. Sheethal Thachet: operation 8 (group class registration) is below.
 
-# Replace not_built with your function(conn, member_id).
-from menus import not_built, run_menu
+# Member menu.
+import health
+import member_profile
+import pt_sessions
+from menus import run_menu
+
 
 #operation 8: Group Class Registration (sheethal)
 #enrollign the logged-in member in a group class if it has space
@@ -51,14 +56,11 @@ def group_class_registration(conn, member_id):
     conn.commit()
     print("Registered.")
 
+# User registration (operation 1) is on the login screen, in main.py.
 OPTIONS = [
-    # Kishaan: you may need to move registration to the login screen.
-    # Save name and address as separate columns, and hash the password.
-    # Goal types: 'Weight', 'Body Fat', 'Heart Rate'.
-    ("User registration", not_built),          # Kishaan
-    ("Profile and fitness goals", not_built),  # Kishaan
-    ("Health history", not_built),             # Kishaan
-    ("PT session scheduling", not_built),      # Kishaan
+    ("Profile and fitness goals", member_profile.menu),  # Kishaan
+    ("Health history", health.menu),                     # Kishaan
+    ("PT session scheduling", pt_sessions.menu),         # Kishaan
     ("Group class registration", group_class_registration),   # Sheethal
 ]
 

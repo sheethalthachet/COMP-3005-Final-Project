@@ -8,6 +8,7 @@ import psycopg2
 
 import admin
 import member
+import registration
 import trainer
 from auth import verify_password
 from db import connect
@@ -38,9 +39,13 @@ def find_user(conn, query, email, password):
 def login_loop(conn):
     while True:
         print("\n=== Health & Fitness Club ===")
-        choice = input("1 Member, 2 Trainer, 3 Admin, 0 Exit: ").strip()
+        choice = input("1 Member, 2 Trainer, 3 Admin, 4 Register, 0 Exit: ").strip()
         if choice == "0":
             return
+        if choice == "4":
+            # Kishaan: new members sign up here (operation 1), since they can't log in yet.
+            registration.register(conn)
+            continue
         if choice not in ROLES:
             print("Invalid choice.")
             continue

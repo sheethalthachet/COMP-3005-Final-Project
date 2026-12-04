@@ -3,10 +3,25 @@ INSERT INTO trainers (name, email, password_hash, specialty) VALUES
  ('Lamine Yamal',    'lamine.yamal@gmail.com',    'pbkdf2_sha256:600000:63f3d901dabc1b98d89156d0644c9e4e:c6b6fe1ed9a361525cff39d5009e5218e19c5d15326df099978057571ba73b9a', 'Yoga'),
  ('Hugo Ekitike',  'hugo.ekitike@gmail.com',  'pbkdf2_sha256:600000:63f3d901dabc1b98d89156d0644c9e4e:c6b6fe1ed9a361525cff39d5009e5218e19c5d15326df099978057571ba73b9a', 'Cardio');
 
- INSERT INTO members (first_name, last_name, date_of_birth, email, password_hash) VALUES
- ('Jon', 'Snow', '2000-01-01', 'jonsnow@gmail.com', 'pbkdf2_sha256:600000:63f3d901dabc1b98d89156d0644c9e4e:c6b6fe1ed9a361525cff39d5009e5218e19c5d15326df099978057571ba73b9a'),
- ('Jamie', 'Lannister', '1999-05-12', 'jamielannister@gmail.com', 'pbkdf2_sha256:600000:63f3d901dabc1b98d89156d0644c9e4e:c6b6fe1ed9a361525cff39d5009e5218e19c5d15326df099978057571ba73b9a'),
- ('Rob', 'Stark', '2001-09-30', 'robstark@gmail.com', 'pbkdf2_sha256:600000:63f3d901dabc1b98d89156d0644c9e4e:c6b6fe1ed9a361525cff39d5009e5218e19c5d15326df099978057571ba73b9a');
+ INSERT INTO members (first_name, last_name, date_of_birth, gender, email, password_hash, phone, street, city, postal_code) VALUES
+ ('Jon', 'Snow', '2000-01-01', 'Male', 'jonsnow@gmail.com', 'pbkdf2_sha256:600000:63f3d901dabc1b98d89156d0644c9e4e:c6b6fe1ed9a361525cff39d5009e5218e19c5d15326df099978057571ba73b9a', '613-555-0101', '12 Bank St', 'Ottawa', 'K1P 5N2'),
+ ('Jamie', 'Lannister', '1999-05-12', 'Male', 'jamielannister@gmail.com', 'pbkdf2_sha256:600000:63f3d901dabc1b98d89156d0644c9e4e:c6b6fe1ed9a361525cff39d5009e5218e19c5d15326df099978057571ba73b9a', '613-555-0102', '45 Elgin St', 'Ottawa', 'K2P 1L4'),
+ ('Rob', 'Stark', '2001-09-30', 'Male', 'robstark@gmail.com', 'pbkdf2_sha256:600000:63f3d901dabc1b98d89156d0644c9e4e:c6b6fe1ed9a361525cff39d5009e5218e19c5d15326df099978057571ba73b9a', '613-555-0103', '1125 Colonel By Dr', 'Ottawa', 'K1S 5B6'),
+ ('Arya', 'Stark', '2003-04-15', 'Female', 'aryastark@gmail.com', 'pbkdf2_sha256:600000:63f3d901dabc1b98d89156d0644c9e4e:c6b6fe1ed9a361525cff39d5009e5218e19c5d15326df099978057571ba73b9a', '613-555-0104', '200 Rideau St', 'Ottawa', 'K1N 5Y1');
+
+ INSERT INTO fitness_goals (member_id, goal_type, target_value, status, set_on) VALUES
+ ((SELECT member_id FROM members WHERE email = 'jonsnow@gmail.com'),        'Weight',     80.00, 'Replaced', '2026-09-01'),
+ ((SELECT member_id FROM members WHERE email = 'jonsnow@gmail.com'),        'Weight',     78.00, 'Active',   '2026-11-01'),
+ ((SELECT member_id FROM members WHERE email = 'jonsnow@gmail.com'),        'Heart Rate', 60.00, 'Active',   '2026-11-01'),
+ ((SELECT member_id FROM members WHERE email = 'jamielannister@gmail.com'), 'Body Fat',   15.00, 'Active',   '2026-10-15'),
+ ((SELECT member_id FROM members WHERE email = 'robstark@gmail.com'),       'Weight',     85.00, 'Achieved', '2026-08-01');
+
+ INSERT INTO health_metrics (member_id, recorded_at, height_cm, weight_kg, body_fat_pct, heart_rate) VALUES
+ ((SELECT member_id FROM members WHERE email = 'jonsnow@gmail.com'),        '2026-11-01 08:00', 180.0, 84.5, 20.1, 68),
+ ((SELECT member_id FROM members WHERE email = 'jonsnow@gmail.com'),        '2026-11-20 08:00', 180.0, 82.0, 19.0, 65),
+ ((SELECT member_id FROM members WHERE email = 'jonsnow@gmail.com'),        '2026-12-01 08:00', NULL,  81.2, NULL, 64),
+ ((SELECT member_id FROM members WHERE email = 'jamielannister@gmail.com'), '2026-11-10 09:30', 185.0, 88.0, 18.5, 70),
+ ((SELECT member_id FROM members WHERE email = 'robstark@gmail.com'),       '2026-11-25 18:00', 178.0, 85.0, 21.0, 72);
 
  -- Admin staff (password: test123).
 INSERT INTO admin_staff (admin_id, name, email, password_hash, job_title) VALUES
@@ -82,3 +97,25 @@ INSERT INTO class_enrollments (member_id, class_id) VALUES
   (SELECT class_id FROM group_classes WHERE title = 'Power Yoga')),
  ((SELECT member_id FROM members WHERE email = 'robstark@gmail.com'),
   (SELECT class_id FROM group_classes WHERE title = 'Core Circuit'));
+
+INSERT INTO pt_sessions (member_id, trainer_id, room_id, start_time, end_time, status) VALUES
+ ((SELECT member_id FROM members WHERE email = 'jonsnow@gmail.com'),
+  (SELECT trainer_id FROM trainers WHERE email = 'cole.palmer@gmail.com'),
+  (SELECT room_id FROM rooms WHERE name = 'Training A'),
+  '2026-12-14 08:00', '2026-12-14 09:00', 'Booked'),
+ ((SELECT member_id FROM members WHERE email = 'jamielannister@gmail.com'),
+  (SELECT trainer_id FROM trainers WHERE email = 'cole.palmer@gmail.com'),
+  (SELECT room_id FROM rooms WHERE name = 'Training A'),
+  '2026-12-15 08:00', '2026-12-15 09:00', 'Booked'),
+ ((SELECT member_id FROM members WHERE email = 'jonsnow@gmail.com'),
+  (SELECT trainer_id FROM trainers WHERE email = 'cole.palmer@gmail.com'),
+  (SELECT room_id FROM rooms WHERE name = 'Training B'),
+  '2026-12-15 10:00', '2026-12-15 11:00', 'Cancelled'),
+ ((SELECT member_id FROM members WHERE email = 'robstark@gmail.com'),
+  (SELECT trainer_id FROM trainers WHERE email = 'lamine.yamal@gmail.com'),
+  (SELECT room_id FROM rooms WHERE name = 'Training B'),
+  '2026-12-16 10:00', '2026-12-16 11:00', 'Booked'),
+ ((SELECT member_id FROM members WHERE email = 'jamielannister@gmail.com'),
+  (SELECT trainer_id FROM trainers WHERE email = 'lamine.yamal@gmail.com'),
+  (SELECT room_id FROM rooms WHERE name = 'Training A'),
+  '2026-12-16 12:00', '2026-12-16 13:00', 'Booked');
