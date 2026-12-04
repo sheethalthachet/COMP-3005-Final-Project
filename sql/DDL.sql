@@ -184,3 +184,12 @@ FOR EACH ROW EXECUTE FUNCTION check_room_conflict();
 
 CREATE TRIGGER trg_room_conflict_class BEFORE INSERT OR UPDATE ON group_classes
 FOR EACH ROW EXECUTE FUNCTION check_room_conflict();
+
+CREATE VIEW v_trainer_schedule AS
+  SELECT trainer_id, 'PT Session' AS kind, start_time, end_time, room_id
+  FROM pt_sessions WHERE status = 'Booked'
+  UNION ALL
+  SELECT trainer_id, 'Group Class', start_time, end_time, room_id
+  FROM group_classes WHERE status = 'Scheduled';
+
+CREATE INDEX idx_pt_trainer_time ON pt_sessions (trainer_id, start_time);
