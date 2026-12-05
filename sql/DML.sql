@@ -74,7 +74,9 @@ SELECT setval(pg_get_serial_sequence('payments', 'payment_id'), 3);
 INSERT INTO trainer_availability (trainer_id, start_time, end_time) VALUES
  ((SELECT trainer_id FROM trainers WHERE email = 'cole.palmer@gmail.com'), '2026-12-14 07:00', '2026-12-14 12:00'),
  ((SELECT trainer_id FROM trainers WHERE email = 'cole.palmer@gmail.com'), '2026-12-15 07:00', '2026-12-15 12:00'),
- ((SELECT trainer_id FROM trainers WHERE email = 'lamine.yamal@gmail.com'),    '2026-12-16 08:00', '2026-12-16 13:00');
+ ((SELECT trainer_id FROM trainers WHERE email = 'lamine.yamal@gmail.com'),    '2026-12-16 08:00', '2026-12-16 13:00'),
+ ((SELECT trainer_id FROM trainers WHERE email = 'hugo.ekitike@gmail.com'),  '2026-12-16 10:00', '2026-12-16 14:00'),
+ ((SELECT trainer_id FROM trainers WHERE email = 'hugo.ekitike@gmail.com'),  '2026-12-17 15:00', '2026-12-17 19:00');
 
 INSERT INTO group_classes (title, trainer_id, room_id, start_time, end_time, capacity) VALUES
  ('Power Yoga',
