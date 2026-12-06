@@ -12,16 +12,16 @@ from menus import run_menu
 #operation 8: Group Class Registration (sheethal)
 #enrollign the logged-in member in a group class if it has space
 def group_class_registration(conn, member_id):
-    class_str = input("Class ID: ").strip()
-    if not class_str.isdigit():
-        print("Class ID must be a number.")
+    raw = input("Class ID: ").strip()
+    try:
+        class_id = int(raw)
+    except ValueError:
+        print("Class ID must be a whole number.")
         return
-    class_id = int(class_str)
 
     with conn.cursor() as cur:
-        #Locking the class row so two members can't take the last spot at once
         cur.execute(
-            "SELECT capacity FROM group_classes "
+            "SELECT capacity, start_time, end_time FROM group_classes "
             "WHERE class_id = %s AND status = 'Scheduled' FOR UPDATE",
             (class_id,),
         )
@@ -30,16 +30,8 @@ def group_class_registration(conn, member_id):
             conn.rollback()
             print("Class not found or cancelled.")
             return
-        capacity = row[0]
+        capacity, start, end = row
 
-        #Counting current enrollments against the capacity
-        cur.execute("SELECT COUNT(*) FROM class_enrollments WHERE class_id = %s", (class_id,))
-        if cur.fetchone()[0] >= capacity:
-            conn.rollback()
-            print("Class is full.")
-            return
-
-        #Rejecting a second enrollment in the same class
         cur.execute(
             "SELECT 1 FROM class_enrollments WHERE member_id = %s AND class_id = %s",
             (member_id, class_id),
@@ -50,7 +42,35 @@ def group_class_registration(conn, member_id):
             return
 
         cur.execute(
-            "INSERT INTO class_enrollments (member_id, class_id) VALUES (%s, %s)",
+            "SELECT COUNT(*) FROM class_enrollments WHERE class_id = %s",
+            (class_id,),
+        )
+        if cur.fetchone()[0] >= capacity:
+            conn.rollback()
+            print("Class is full.")
+            return
+
+        #Blocking the booking if the member has an overlapping class or PT session
+        cur.execute(
+            """
+            SELECT 1 FROM class_enrollments ce
+            JOIN group_classes gc ON gc.class_id = ce.class_id
+            WHERE ce.member_id = %s AND gc.status = 'Scheduled'
+              AND gc.start_time < %s AND gc.end_time > %s
+            UNION ALL
+            SELECT 1 FROM pt_sessions
+            WHERE member_id = %s AND status = 'Booked'
+              AND start_time < %s AND end_time > %s
+            """,
+            (member_id, end, start, member_id, end, start),
+        )
+        if cur.fetchone():
+            conn.rollback()
+            print("You already have a class or PT session at that time.")
+            return
+
+        cur.execute(
+            "INSERT INTO class_enrollments (member_id, class_id) VALUES (%s, %s)", 
             (member_id, class_id),
         )
     conn.commit()
