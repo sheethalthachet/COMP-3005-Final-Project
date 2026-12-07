@@ -2,8 +2,8 @@
 
 Sidharth Sajan (101338800)
 
-Fresh database from `sql/DDL.sql` and `sql/DML.sql`, run on December 5, 2026. 59 of 61 checks passed.
-Menus were driven with scripted input.
+Fresh database from `sql/DDL.sql` and `sql/DML.sql`, run on December 7, 2026. 64 of 64 checks passed.
+Menus were driven with scripted input. Class registration was retested after Sheethal's fix (commit 9b072e8).
 
 | Operation | Case | What was tested | Result |
 |---|---|---|---|
@@ -43,8 +43,11 @@ Menus were driven with scripted input.
 | 8 Class registration | failure | register twice | Pass |
 | 8 Class registration | failure | class full | Pass |
 | 8 Class registration | failure | unknown class | Pass |
-| 8 Class registration | failure | class overlaps one the member already has | **Fail** |
-| 8 Class registration | failure | non-number typed as class ID | **Fail** |
+| 8 Class registration | failure | class overlaps one the member already has | Pass |
+| 8 Class registration | failure | non-number typed as class ID | Pass |
+| 8 Class registration | failure | very large class ID | Pass |
+| 8 Class registration | failure | class overlaps the member's PT session | Pass |
+| 8 Class registration | success | registration still works after the new checks | Pass |
 | 9 Room booking | success | view a room schedule | Pass |
 | 9 Room booking | success | assign a room to a PT session | Pass |
 | 9 Room booking | failure | room too small | Pass |
@@ -69,8 +72,6 @@ Menus were driven with scripted input.
 | View, index, triggers | check | index exists | Pass |
 | View, index, triggers | check | both triggers exist | Pass |
 
-## To fix
+## Open
 
-- Sheethal: please block class registration when the member already has a class or PT session at that time (operation 8).
-- Sheethal: please handle unusual class IDs such as `²`, which currently crashes the app (operation 8).
-- Sheethal: please consider adding weekly recurring availability (operation 5). Only single time slots can be added now.
+- Sheethal: please consider weekly recurring availability (operation 5). Only single time slots can be added now.
