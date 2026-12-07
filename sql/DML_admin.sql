@@ -1,5 +1,4 @@
 -- Sidharth Sajan (101338800)
--- Sheethal: please merge this into DML.sql after the members rows.
 
 -- Admin staff (password: test123).
 INSERT INTO admin_staff (admin_id, name, email, password_hash, job_title) VALUES

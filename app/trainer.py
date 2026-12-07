@@ -1,7 +1,6 @@
 # Sidharth Sajan (101338800)
 # Sheethal Thachet (101332602)
 
-# Replace not_built with function(conn, trainer_id).
 #from menus import not_built, run_menu
 from datetime import datetime
 from menus import run_menu

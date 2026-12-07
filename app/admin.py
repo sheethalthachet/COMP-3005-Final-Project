@@ -1,5 +1,4 @@
 # Sidharth Sajan (101338800)
-# Sidharth: demo these four operations in the video.
 
 # Admin menu (operations 9-12).
 import billing

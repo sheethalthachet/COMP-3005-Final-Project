@@ -1,5 +1,4 @@
 # Sidharth Sajan (101338800)
-# Kishaan, Sheethal: please use run_menu for your menus.
 
 # Shared menu code.
 

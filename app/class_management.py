@@ -1,5 +1,4 @@
 # Sidharth Sajan (101338800)
-# Sheethal: please enroll members into the classes made here.
 
 # Operation 11: Class Management.
 from datetime import datetime

@@ -1,5 +1,4 @@
 # Sidharth Sajan (101338800)
-# Kishaan: please keep member IDs 1-3 for my sample invoices.
 
 # Operation 12: Billing and Payment (simulated).
 from admin_helpers import ask_choice, ask_int, ask_money, fetch, run_transaction

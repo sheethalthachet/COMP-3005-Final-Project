@@ -1,5 +1,4 @@
 -- Sidharth Sajan (101338800)
--- Sheethal, Kishaan: please replace these with your rows in DML.sql.
 
 -- Temporary bookings for testing.
 INSERT INTO group_classes (title, trainer_id, room_id, start_time, end_time, capacity) VALUES

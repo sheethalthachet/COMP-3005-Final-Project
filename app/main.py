@@ -1,5 +1,4 @@
 # Sidharth Sajan (101338800)
-# Kishaan, Sheethal: please add your code in member.py and trainer.py.
 
 # App start: connect, log in, open the menu.
 import getpass
@@ -43,7 +42,7 @@ def login_loop(conn):
         if choice == "0":
             return
         if choice == "4":
-            # Kishaan: new members sign up here (operation 1), since they can't log in yet.
+            # new members sign up here (operation 1)
             registration.register(conn)
             continue
         if choice not in ROLES:

@@ -1,5 +1,4 @@
 # Sidharth Sajan (101338800)
-# Kishaan, Sheethal: please make your own app/config.ini.
 
 # Connects the app to PostgreSQL.
 import configparser

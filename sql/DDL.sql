@@ -144,7 +144,6 @@ CREATE TABLE payments (
 );
 
 -- Sidharth Sajan (101338800): room double-booking trigger.
--- Sheethal: please add your view and index to this file.
 
 -- Blocks double-booking a room.
 CREATE OR REPLACE FUNCTION check_room_conflict() RETURNS trigger AS $$

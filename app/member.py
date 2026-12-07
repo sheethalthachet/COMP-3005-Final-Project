@@ -1,6 +1,4 @@
 # Sidharth Sajan (101338800)
-# Kishaan Gidda: operations 1 to 4 live in registration.py, member_profile.py, health.py
-# and pt_sessions.py. Sheethal Thachet: operation 8 (group class registration) is below.
 
 # Member menu.
 import health

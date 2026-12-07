@@ -1,5 +1,4 @@
 # Sidharth Sajan (101338800)
-# Kishaan: please use hash_password() in registration.
 
 # Password hashing, so real passwords are never stored.
 import getpass

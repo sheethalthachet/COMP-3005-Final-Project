@@ -1,5 +1,4 @@
 # Sidharth Sajan (101338800)
-# Kishaan, Sheethal: feel free to reuse these helpers.
 
 # Shared input checks and transactions.
 from datetime import datetime

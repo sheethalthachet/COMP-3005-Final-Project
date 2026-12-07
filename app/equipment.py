@@ -1,5 +1,4 @@
 # Sidharth Sajan (101338800)
-# Sidharth: demo this in the video.
 
 # Operation 10: Equipment Maintenance (logs are never deleted).
 from admin_helpers import ask_int, fetch, run_transaction

@@ -1,5 +1,4 @@
 # Sidharth Sajan (101338800)
-# Kishaan: please save PT bookings in pt_sessions so they show up here.
 
 # Operation 9: Room Booking.
 from admin_helpers import ask_int, fetch, run_transaction

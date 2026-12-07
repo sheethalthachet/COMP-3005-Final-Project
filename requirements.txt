@@ -1,5 +1,4 @@
 # Sidharth Sajan (101338800)
-# Kishaan, Sheethal: please run "pip install -r requirements.txt".
 
 # PostgreSQL driver.
 psycopg2-binary>=2.9
