@@ -8,7 +8,7 @@ COMP 3005 (Fall 2026) final project. A command-line app written in Python with a
 
 | Name | Work |
 |---|---|
-| Kishaan Gidda | ER diagram, member operations 1-4 |
+| Kishaan Gidda (101333585) | ER diagram, member operations 1-4 |
 | Sheethal Thachet (101332602) | DDL and mapping, view and index, trainer operations 5-7, operation 8 |
 | Sidharth Sajan (101338800) | App skeleton and login, admin operations 9-12, room conflict trigger |
 
