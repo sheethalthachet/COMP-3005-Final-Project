@@ -2,7 +2,7 @@
 
 COMP 3005 (Fall 2026) final project. A command-line app written in Python with a PostgreSQL database. It uses SQL directly (no ORM).
 
-**Demo video:** https://youtu.be/sQ7nuiAfeF4
+**Demo video:** https://youtu.be/2N02M9gOCzI
 
 ## Team
 
